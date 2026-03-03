@@ -1,0 +1,59 @@
+# ============================================================
+# Mareas Data Lab - .gitignore
+# ============================================================
+
+# Entorns virtuals
+venv/
+.venv/
+env/
+.env/
+conda-env/
+
+# Variables d'entorn (contenen dades sensibles)
+.env
+*.env
+
+# Dades brutes (volum gran, no versionades)
+data/raw/
+data/processed/
+
+# Dades externes (estàtiques, es gestionen apart)
+# data/external/  <- Descomentar si vols excloure-les
+
+# Artifacts de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Jupyter Notebooks (checkpoints)
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs i editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operatiu
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Reports generats (opcionals, si són grans)
+# reports/
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/

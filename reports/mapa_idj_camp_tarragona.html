@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7e7ba0d1109d6a8dc8347643f9151e4f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+    <div style="
+        position:fixed;bottom:30px;left:30px;z-index:1000;
+        background:rgba(20,20,30,0.92);color:#e0e0e0;
+        border:1px solid #555;border-radius:8px;padding:12px 16px;
+        font-family:sans-serif;font-size:12px;min-width:180px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.5)">
+      <b style="font-size:13px">Índex de Desemparament<br>Juvenil (IDJ)</b>
+      <ul style="list-style:none;padding:0;margin:8px 0 0 0"><li><span style="background:#2ecc71;width:14px;height:14px;display:inline-block;border-radius:50%;margin-right:6px"></span>Baix (0–5)</li><li><span style="background:#a8e063;width:14px;height:14px;display:inline-block;border-radius:50%;margin-right:6px"></span>Moderat (5–15)</li><li><span style="background:#f1c40f;width:14px;height:14px;display:inline-block;border-radius:50%;margin-right:6px"></span>Mig (15–40)</li><li><span style="background:#e67e22;width:14px;height:14px;display:inline-block;border-radius:50%;margin-right:6px"></span>Alt (40–80)</li><li><span style="background:#e74c3c;width:14px;height:14px;display:inline-block;border-radius:50%;margin-right:6px"></span>Molt alt (80+)</li><li><span style="background:#95a5a6;width:14px;height:14px;display:inline-block;border-radius:50%;margin-right:6px"></span>Sense dades</li></ul>
+      <p style="margin:8px 0 0;font-size:10px;color:#888">
+        Font: Idescat · Associació Mareas 2025
+      </p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_7e7ba0d1109d6a8dc8347643f9151e4f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7e7ba0d1109d6a8dc8347643f9151e4f = L.map(
+                "map_7e7ba0d1109d6a8dc8347643f9151e4f",
+                {
+                    center: [41.17, 1.14],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d7412102bcc6219a87a6bc17080f9ca2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://carto.com/\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d7412102bcc6219a87a6bc17080f9ca2.addTo(map_7e7ba0d1109d6a8dc8347643f9151e4f);
+        
+    
+            var tile_layer_7b7d634ce3dec586f215b1956c87049a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7b7d634ce3dec586f215b1956c87049a.addTo(map_7e7ba0d1109d6a8dc8347643f9151e4f);
+        
+    
+            var tile_layer_2ba7b44107da5ef1778382f84afe9669 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detect_retina": false, "max_native_zoom": 20, "max_zoom": 20, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+            var mini_map_6ec0f77720c2d51de70f4088d33c0ef2 = new L.Control.MiniMap(
+                tile_layer_2ba7b44107da5ef1778382f84afe9669,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_7e7ba0d1109d6a8dc8347643f9151e4f.addControl(mini_map_6ec0f77720c2d51de70f4088d33c0ef2);
+        
+    
+            var feature_group_98ccc78109f03adec93d4013e5c4c16e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_81f8e69806fc059a69eb0e77f7ff6ec5 = L.circleMarker(
+                [41.0737, 1.1341],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.47111111111111, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_a6f236c36c0a84ee3304b1ce64230579 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_649419bbabd3da6eaf68071bc2d8da9a = $(`<div id="html_649419bbabd3da6eaf68071bc2d8da9a" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Salou</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Tarragonès</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#f1c40f">20.59</b></td></tr>             <tr><td>📉 Atur registrat</td><td>926</td></tr>             <tr><td>💶 RFDB / hab.</td><td>15,336€</td></tr>             <tr><td>📊 IST</td><td>89.3</td></tr>             <tr><td>🏢 Codi INE</td><td>43905</td></tr>           </table>         </div>         </div>`)[0];
+                popup_a6f236c36c0a84ee3304b1ce64230579.setContent(html_649419bbabd3da6eaf68071bc2d8da9a);
+            
+        
+
+        circle_marker_81f8e69806fc059a69eb0e77f7ff6ec5.bindPopup(popup_a6f236c36c0a84ee3304b1ce64230579)
+        ;
+
+        
+    
+    
+            circle_marker_81f8e69806fc059a69eb0e77f7ff6ec5.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Salou</b><br><i>Tarragonès</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>20.59</b><br>📉 Atur: <b>926</b> persones<br>💶 RFDB/hab: 15,336€<br>📊 IST: 89.3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7fc74415078b6a67b44fc13b69629094 = L.circleMarker(
+                [41.1194, 1.2445],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 50.0, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_d91c0cf96a0921d6278294ece3f7a530 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_149abf4efe1f4ec79b9c3aee35b68b32 = $(`<div id="html_149abf4efe1f4ec79b9c3aee35b68b32" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Tarragona</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Tarragonès</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#e74c3c">143.53</b></td></tr>             <tr><td>📉 Atur registrat</td><td>6,459</td></tr>             <tr><td>💶 RFDB / hab.</td><td>17,409€</td></tr>             <tr><td>📊 IST</td><td>95.4</td></tr>             <tr><td>🏢 Codi INE</td><td>43148</td></tr>           </table>         </div>         </div>`)[0];
+                popup_d91c0cf96a0921d6278294ece3f7a530.setContent(html_149abf4efe1f4ec79b9c3aee35b68b32);
+            
+        
+
+        circle_marker_7fc74415078b6a67b44fc13b69629094.bindPopup(popup_d91c0cf96a0921d6278294ece3f7a530)
+        ;
+
+        
+    
+    
+            circle_marker_7fc74415078b6a67b44fc13b69629094.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Tarragona</b><br><i>Tarragonès</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>143.53</b><br>📉 Atur: <b>6,459</b> persones<br>💶 RFDB/hab: 17,409€<br>📊 IST: 95.4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c23e4f94bba2ab3ba074f50f4749663e = L.circleMarker(
+                [41.1523, 1.1064],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 50.0, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_f94ca2a83697041c21e3c68b75d862f9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_20d25907568ce7e42710802435b181aa = $(`<div id="html_20d25907568ce7e42710802435b181aa" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Reus</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Baix Camp</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#e74c3c">111.26</b></td></tr>             <tr><td>📉 Atur registrat</td><td>5,786</td></tr>             <tr><td>💶 RFDB / hab.</td><td>16,995€</td></tr>             <tr><td>📊 IST</td><td>91.2</td></tr>             <tr><td>🏢 Codi INE</td><td>43123</td></tr>           </table>         </div>         </div>`)[0];
+                popup_f94ca2a83697041c21e3c68b75d862f9.setContent(html_20d25907568ce7e42710802435b181aa);
+            
+        
+
+        circle_marker_c23e4f94bba2ab3ba074f50f4749663e.bindPopup(popup_f94ca2a83697041c21e3c68b75d862f9)
+        ;
+
+        
+    
+    
+            circle_marker_c23e4f94bba2ab3ba074f50f4749663e.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Reus</b><br><i>Baix Camp</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>111.26</b><br>📉 Atur: <b>5,786</b> persones<br>💶 RFDB/hab: 16,995€<br>📊 IST: 91.2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9c2af764a513779275f145e489c2f88 = L.circleMarker(
+                [41.0661, 1.0614],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.098461538461546, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_e98989d5be4c82f60b370fda11378628 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_044538bbe56ab91a0fdacd863e8588b9 = $(`<div id="html_044538bbe56ab91a0fdacd863e8588b9" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Cambrils</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Baix Camp</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#f1c40f">28.87</b></td></tr>             <tr><td>📉 Atur registrat</td><td>1,501</td></tr>             <tr><td>💶 RFDB / hab.</td><td>17,061€</td></tr>             <tr><td>📊 IST</td><td>100.0</td></tr>             <tr><td>🏢 Codi INE</td><td>43038</td></tr>           </table>         </div>         </div>`)[0];
+                popup_e98989d5be4c82f60b370fda11378628.setContent(html_044538bbe56ab91a0fdacd863e8588b9);
+            
+        
+
+        circle_marker_c9c2af764a513779275f145e489c2f88.bindPopup(popup_e98989d5be4c82f60b370fda11378628)
+        ;
+
+        
+    
+    
+            circle_marker_c9c2af764a513779275f145e489c2f88.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Cambrils</b><br><i>Baix Camp</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>28.87</b><br>📉 Atur: <b>1,501</b> persones<br>💶 RFDB/hab: 17,061€<br>📊 IST: 100.0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47af65073841ff24a5b8ed813dd28302 = L.circleMarker(
+                [41.1007, 1.1471],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_8cbf6a9af863c4a527a93b50690ce484 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4b396a8ac8bdced2a22a34f74203fd4b = $(`<div id="html_4b396a8ac8bdced2a22a34f74203fd4b" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Vila-seca</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Tarragonès</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#2ecc71">0.10</b></td></tr>             <tr><td>📉 Atur registrat</td><td>4</td></tr>             <tr><td>💶 RFDB / hab.</td><td>nan€</td></tr>             <tr><td>📊 IST</td><td>116.1</td></tr>             <tr><td>🏢 Codi INE</td><td>43173</td></tr>           </table>         </div>         </div>`)[0];
+                popup_8cbf6a9af863c4a527a93b50690ce484.setContent(html_4b396a8ac8bdced2a22a34f74203fd4b);
+            
+        
+
+        circle_marker_47af65073841ff24a5b8ed813dd28302.bindPopup(popup_8cbf6a9af863c4a527a93b50690ce484)
+        ;
+
+        
+    
+    
+            circle_marker_47af65073841ff24a5b8ed813dd28302.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Vila-seca</b><br><i>Tarragonès</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>0.10</b><br>📉 Atur: <b>4</b> persones<br>💶 RFDB/hab: nan€<br>📊 IST: 116.1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_320333acfd28c57017253eb89aeea56a = L.circleMarker(
+                [41.2806, 1.254],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_eb3f35175c5c7441a36216004b9f6a38 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e6401985170d98b5d1eee89aac982dcf = $(`<div id="html_e6401985170d98b5d1eee89aac982dcf" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Valls</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Alt Camp</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#2ecc71">1.36</b></td></tr>             <tr><td>📉 Atur registrat</td><td>20</td></tr>             <tr><td>💶 RFDB / hab.</td><td>nan€</td></tr>             <tr><td>📊 IST</td><td>95.7</td></tr>             <tr><td>🏢 Codi INE</td><td>43164</td></tr>           </table>         </div>         </div>`)[0];
+                popup_eb3f35175c5c7441a36216004b9f6a38.setContent(html_e6401985170d98b5d1eee89aac982dcf);
+            
+        
+
+        circle_marker_320333acfd28c57017253eb89aeea56a.bindPopup(popup_eb3f35175c5c7441a36216004b9f6a38)
+        ;
+
+        
+    
+    
+            circle_marker_320333acfd28c57017253eb89aeea56a.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Valls</b><br><i>Alt Camp</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>1.36</b><br>📉 Atur: <b>20</b> persones<br>💶 RFDB/hab: nan€<br>📊 IST: 95.7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c2963157ecf8aac569e00871ddfb377 = L.circleMarker(
+                [41.3779, 1.1603],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.34, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_3edf7917f8c9e9c2e63aae649c55fa8a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b5e01e7e4e4f6798d3b177a292120a5f = $(`<div id="html_b5e01e7e4e4f6798d3b177a292120a5f" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Montblanc</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Conca de Barberà</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#f1c40f">22.93</b></td></tr>             <tr><td>📉 Atur registrat</td><td>275</td></tr>             <tr><td>💶 RFDB / hab.</td><td>18,131€</td></tr>             <tr><td>📊 IST</td><td>98.2</td></tr>             <tr><td>🏢 Codi INE</td><td>43086</td></tr>           </table>         </div>         </div>`)[0];
+                popup_3edf7917f8c9e9c2e63aae649c55fa8a.setContent(html_b5e01e7e4e4f6798d3b177a292120a5f);
+            
+        
+
+        circle_marker_5c2963157ecf8aac569e00871ddfb377.bindPopup(popup_3edf7917f8c9e9c2e63aae649c55fa8a)
+        ;
+
+        
+    
+    
+            circle_marker_5c2963157ecf8aac569e00871ddfb377.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Montblanc</b><br><i>Conca de Barberà</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>22.93</b><br>📉 Atur: <b>275</b> persones<br>💶 RFDB/hab: 18,131€<br>📊 IST: 98.2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b4899395105494316140802e3e74f4e = L.circleMarker(
+                [41.1407, 0.8241],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.512, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_d42ec05dc69b0c9639c15cf3b6bfd3d5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_407047eedb2c0eef9b347014a20c29ef = $(`<div id="html_407047eedb2c0eef9b347014a20c29ef" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Falset</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Priorat</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#f1c40f">20.64</b></td></tr>             <tr><td>📉 Atur registrat</td><td>103</td></tr>             <tr><td>💶 RFDB / hab.</td><td>16,304€</td></tr>             <tr><td>📊 IST</td><td>95.4</td></tr>             <tr><td>🏢 Codi INE</td><td>43055</td></tr>           </table>         </div>         </div>`)[0];
+                popup_d42ec05dc69b0c9639c15cf3b6bfd3d5.setContent(html_407047eedb2c0eef9b347014a20c29ef);
+            
+        
+
+        circle_marker_3b4899395105494316140802e3e74f4e.bindPopup(popup_d42ec05dc69b0c9639c15cf3b6bfd3d5)
+        ;
+
+        
+    
+    
+            circle_marker_3b4899395105494316140802e3e74f4e.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Falset</b><br><i>Priorat</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>20.64</b><br>📉 Atur: <b>103</b> persones<br>💶 RFDB/hab: 16,304€<br>📊 IST: 95.4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f1fb1f3f6e643685091039ab6003c2b4 = L.circleMarker(
+                [41.1431, 1.3952],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1c40f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.41422222222222, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_da4c2fd59f5ce6ac946153ab2f32f4a0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2265600fd6a55916d0e3c7b502db72f8 = $(`<div id="html_2265600fd6a55916d0e3c7b502db72f8" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Torredembarra</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Tarragonès</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#f1c40f">20.52</b></td></tr>             <tr><td>📉 Atur registrat</td><td>923</td></tr>             <tr><td>💶 RFDB / hab.</td><td>15,832€</td></tr>             <tr><td>📊 IST</td><td>93.5</td></tr>             <tr><td>🏢 Codi INE</td><td>43153</td></tr>           </table>         </div>         </div>`)[0];
+                popup_da4c2fd59f5ce6ac946153ab2f32f4a0.setContent(html_2265600fd6a55916d0e3c7b502db72f8);
+            
+        
+
+        circle_marker_f1fb1f3f6e643685091039ab6003c2b4.bindPopup(popup_da4c2fd59f5ce6ac946153ab2f32f4a0)
+        ;
+
+        
+    
+    
+            circle_marker_f1fb1f3f6e643685091039ab6003c2b4.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Torredembarra</b><br><i>Tarragonès</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>20.52</b><br>📉 Atur: <b>923</b> persones<br>💶 RFDB/hab: 15,832€<br>📊 IST: 93.5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c782210c7fb92375d1b364e5e6ed9fe8 = L.circleMarker(
+                [41.1323, 1.3627],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_2e07ea5cb5a624a912ab6bf9cb4935f6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2da9d6da799a5008bdf27132a3ef0b24 = $(`<div id="html_2da9d6da799a5008bdf27132a3ef0b24" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Altafulla</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Tarragonès</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#2ecc71">3.99</b></td></tr>             <tr><td>📉 Atur registrat</td><td>179</td></tr>             <tr><td>💶 RFDB / hab.</td><td>19,491€</td></tr>             <tr><td>📊 IST</td><td>111.1</td></tr>             <tr><td>🏢 Codi INE</td><td>43012</td></tr>           </table>         </div>         </div>`)[0];
+                popup_2e07ea5cb5a624a912ab6bf9cb4935f6.setContent(html_2da9d6da799a5008bdf27132a3ef0b24);
+            
+        
+
+        circle_marker_c782210c7fb92375d1b364e5e6ed9fe8.bindPopup(popup_2e07ea5cb5a624a912ab6bf9cb4935f6)
+        ;
+
+        
+    
+    
+            circle_marker_c782210c7fb92375d1b364e5e6ed9fe8.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Altafulla</b><br><i>Tarragonès</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>3.99</b><br>📉 Atur: <b>179</b> persones<br>💶 RFDB/hab: 19,491€<br>📊 IST: 111.1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9440fef7df45c173e64fd9155b52e607 = L.circleMarker(
+                [41.1594, 1.2272],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a8e063", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.84977777777778, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_68df8cdd672381655baea14aa02df85f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_707cebcf9901376c85ea359a36da9cea = $(`<div id="html_707cebcf9901376c85ea359a36da9cea" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Constantí</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Tarragonès</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#a8e063">11.06</b></td></tr>             <tr><td>📉 Atur registrat</td><td>498</td></tr>             <tr><td>💶 RFDB / hab.</td><td>14,122€</td></tr>             <tr><td>📊 IST</td><td>79.7</td></tr>             <tr><td>🏢 Codi INE</td><td>43047</td></tr>           </table>         </div>         </div>`)[0];
+                popup_68df8cdd672381655baea14aa02df85f.setContent(html_707cebcf9901376c85ea359a36da9cea);
+            
+        
+
+        circle_marker_9440fef7df45c173e64fd9155b52e607.bindPopup(popup_68df8cdd672381655baea14aa02df85f)
+        ;
+
+        
+    
+    
+            circle_marker_9440fef7df45c173e64fd9155b52e607.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Constantí</b><br><i>Tarragonès</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>11.06</b><br>📉 Atur: <b>498</b> persones<br>💶 RFDB/hab: 14,122€<br>📊 IST: 79.7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bad189c24b97937583f62eae03d089e2 = L.circleMarker(
+                [41.1314, 1.0601],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ecc71", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_98ccc78109f03adec93d4013e5c4c16e);
+        
+    
+        var popup_fc41aca58f1d0098dcac3c95c2b8c10a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_52cd886987accffa3d0610155a96b651 = $(`<div id="html_52cd886987accffa3d0610155a96b651" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;width:220px">           <h4 style="margin:0;color:#333">Riudoms</h4>           <p style="margin:2px 0;color:#777;font-size:12px">Baix Camp</p>           <hr/>           <table style="width:100%;font-size:13px">             <tr><td>🔴 <b>IDJ</b></td><td><b style="color:#2ecc71">4.87</b></td></tr>             <tr><td>📉 Atur registrat</td><td>253</td></tr>             <tr><td>💶 RFDB / hab.</td><td>15,713€</td></tr>             <tr><td>📊 IST</td><td>92.6</td></tr>             <tr><td>🏢 Codi INE</td><td>43129</td></tr>           </table>         </div>         </div>`)[0];
+                popup_fc41aca58f1d0098dcac3c95c2b8c10a.setContent(html_52cd886987accffa3d0610155a96b651);
+            
+        
+
+        circle_marker_bad189c24b97937583f62eae03d089e2.bindPopup(popup_fc41aca58f1d0098dcac3c95c2b8c10a)
+        ;
+
+        
+    
+    
+            circle_marker_bad189c24b97937583f62eae03d089e2.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Riudoms</b><br><i>Baix Camp</i><br><hr style='margin:4px 0'>🔴 IDJ: <b>4.87</b><br>📉 Atur: <b>253</b> persones<br>💶 RFDB/hab: 15,713€<br>📊 IST: 92.6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_98ccc78109f03adec93d4013e5c4c16e.addTo(map_7e7ba0d1109d6a8dc8347643f9151e4f);
+        
+    
+            var layer_control_b83e40909304c2d9a680897051f437da_layers = {
+                base_layers : {
+                    "CartoDB Dark" : tile_layer_d7412102bcc6219a87a6bc17080f9ca2,
+                    "OpenStreetMap" : tile_layer_7b7d634ce3dec586f215b1956c87049a,
+                },
+                overlays :  {
+                    "Municipis \u2014 IDJ" : feature_group_98ccc78109f03adec93d4013e5c4c16e,
+                },
+            };
+            let layer_control_b83e40909304c2d9a680897051f437da = L.control.layers(
+                layer_control_b83e40909304c2d9a680897051f437da_layers.base_layers,
+                layer_control_b83e40909304c2d9a680897051f437da_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_7e7ba0d1109d6a8dc8347643f9151e4f);
+
+        
+</script>
+</html>
